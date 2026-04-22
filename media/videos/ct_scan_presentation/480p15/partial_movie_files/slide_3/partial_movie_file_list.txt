@@ -1,0 +1,11 @@
+# This file is used internally by FFMPEG.
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/3768848763_1992126564_1170530435.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/1294246390_233831863_2929661698.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/1294246390_366459824_4057431542.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/1294246390_1530275952_2518896419.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/1294246390_1980731834_1915108581.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/1380785823_3402799176_259942197.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/989724033_1036593532_3648104492.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/2279397330_1890598136_3663379738.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/4213003045_1099396308_592588487.mp4'
+file 'file:/Users/michael/Desktop/2025_Multi_Final_Project/media/videos/ct_scan_presentation/480p15/partial_movie_files/slide_3/3143815343_1099396308_3942461485.mp4'

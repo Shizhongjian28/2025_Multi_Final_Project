@@ -1,0 +1,173 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb, graphicx}
+\usepackage[margin=1in]{geometry}
+
+\title{The Mathematics Behind CT Scan Imaging}
+\author{Michael Shi}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Modern medicine allows doctors to view the internal structure of the human body without performing surgery. One of the most important technologies enabling this is computed tomography (CT scanning). Unlike a simple X-ray, which produces a shadow-like image, CT scans reconstruct detailed cross-sectional images of the body.
+
+This process is fundamentally mathematical. In particular, CT imaging relies on concepts from multivariable calculus, including functions of two variables and line integrals. In this paper, we explore how a two-dimensional image can be reconstructed from X-ray data using these ideas.
+
+\section{Modeling an Image as a Function}
+
+We begin by modeling a cross-sectional slice of the body as a function
+\[
+f(x,y),
+\]
+where $(x,y)$ represents a point in the plane, and $f(x,y)$ represents the density of tissue at that point.
+
+Higher values of $f(x,y)$ correspond to denser materials (such as bone), while lower values correspond to less dense materials (such as soft tissue). In this way, an image can be viewed as a function, where each point has an associated intensity value.
+
+For example, we can model a simple object such as a circular region:
+\[
+f(x,y) =
+\begin{cases}
+1, & x^2 + y^2 \leq r^2 \\
+0, & \text{otherwise}
+\end{cases}
+\]
+This represents a uniform object with constant density inside a circle.
+
+\section{X-Rays and Line Integrals}
+
+An important question is: what does an X-ray actually measure?
+
+An X-ray does not measure the value of $f(x,y)$ at a single point. Instead, it measures the total absorption of radiation along a path through the body. Mathematically, this is modeled using a \textbf{line integral}:
+\[
+\int_L f(x,y)\, ds,
+\]
+where $L$ is a line representing the path of the X-ray.
+
+This integral adds up the values of $f(x,y)$ along the line. Intuitively, this is similar to how a shadow is formed: the brightness at a point depends on all the material along the path of light.
+
+Thus, each X-ray produces a single number corresponding to the total density along a line.
+
+\section{Projections from Multiple Angles}
+
+To gather more information, CT scanners take X-rays from many different angles. Each angle produces a set of line integrals, known as a \textbf{projection}.
+
+We can describe a line using two parameters:
+\begin{itemize}
+    \item $\phi$: the angle of the line
+    \item $p$: the distance from the origin
+\end{itemize}
+
+For each angle $\phi$, we define a projection function:
+\[
+f^\vee_\phi(p) = \int_L f(x,y)\, ds.
+\]
+
+This means that for each angle, we obtain a function of one variable $p$. In this process, we transform a two-dimensional function into a collection of one-dimensional projections.
+
+\section{The Reconstruction Problem}
+
+The central problem of CT imaging is:
+\begin{quote}
+Given all projections $f^\vee_\phi(p)$, can we recover the original function $f(x,y)$?
+\end{quote}
+
+This is known as a \textbf{reconstruction problem}.
+
+\subsection{Back Projection}
+
+One intuitive method for reconstruction is called \textbf{back projection}. The idea is to take each projection and spread it back across the image along the direction it was measured.
+
+Mathematically, this can be approximated by:
+\[
+f(x,y) \approx \int_0^\pi f^\vee_\phi(x\cos\phi + y\sin\phi)\, d\phi.
+\]
+
+In this expression, each projection contributes to the reconstruction of $f(x,y)$. By combining projections from all angles, we obtain an approximation of the original image.
+
+\subsection{Limitations of Back Projection}
+
+While back projection provides a useful approximation, it produces a blurred image. This occurs because each projection is spread across the entire plane, causing overlap and loss of sharp detail.
+
+\section{Filtered Back Projection and the Fourier Transform}
+
+While back projection provides a basic method for reconstruction, it produces blurred images. To understand how this can be improved, we introduce a key idea from the module: the connection between projections and the Fourier transform.
+
+\subsection{Fourier Transform Perspective}
+
+The Fourier transform is a mathematical tool that allows us to represent a function in terms of its frequency components. For a two-dimensional function $f(x,y)$, the Fourier transform is given by:
+\[
+F(u,v) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(x,y)e^{-2\pi i(ux+vy)}\, dx\, dy.
+\]
+
+Although this expression may seem complex, the important idea is that it transforms spatial information into frequency information.
+
+A key result from the theory of CT imaging is the \textbf{projection-slice theorem}. This theorem states that the one-dimensional Fourier transform of a projection corresponds to a slice of the two-dimensional Fourier transform of the original function.
+
+In other words:
+\begin{quote}
+Each projection contains information about the original image in the frequency domain.
+\end{quote}
+
+\subsection{Why Back Projection is Blurry}
+
+Back projection works by spreading projection data across the image. However, this process overemphasizes low-frequency components (smooth variations) and underrepresents high-frequency components (edges and sharp details).
+
+As a result, the reconstructed image appears blurred.
+
+\subsection{Filtering the Projections}
+
+To correct this, we modify each projection before back projecting it. The idea is to apply a filter in the frequency domain.
+
+If $f^\vee_\phi(p)$ is a projection, we take its Fourier transform, multiply it by a factor proportional to $|w|$, and then transform it back. Symbolically:
+\[
+f^*_\phi(p) = \int_{-\infty}^{\infty} |w| \cdot (Ff^\vee_\phi)(w)\, e^{2\pi iwp}\, dw.
+\]
+
+This process emphasizes higher frequencies, which restores edges and detail in the image.
+
+\subsection{Reconstruction Formula}
+
+After filtering, we apply back projection to the modified projections:
+\[
+f(x,y) = \int_0^\pi f^*_\phi(x\cos\phi + y\sin\phi)\, d\phi.
+\]
+
+This method, known as \textbf{filtered back projection}, produces a much more accurate reconstruction.
+
+\subsection{Example: Circular Object}
+
+To illustrate this idea, consider a simple circular object:
+\[
+f(x,y) =
+\begin{cases}
+1, & x^2 + y^2 \leq \frac{1}{4} \\
+0, & \text{otherwise}
+\end{cases}
+\]
+
+The projections of this object are smooth functions. When we compute their Fourier transforms and apply the $|w|$ filter, we enhance the higher-frequency components.
+
+As a result, the reconstructed image after filtered back projection has sharper boundaries compared to basic back projection.
+
+\subsection{Interpretation}
+
+The key insight is that reconstruction is not just about combining projections, but about combining them in a way that preserves important features.
+
+Filtered back projection achieves this by:
+\begin{itemize}
+    \item correcting the imbalance between low and high frequencies,
+    \item sharpening edges,
+    \item producing a more accurate image.
+\end{itemize}
+
+Although the full derivation involves advanced mathematics, the essential idea is clear: filtering improves reconstruction by adjusting how different frequency components are used.
+\section{Conclusion}
+
+CT imaging demonstrates how abstract mathematical concepts can have powerful real-world applications. By modeling an image as a function of two variables and using line integrals to represent X-ray data, we can reconstruct detailed images of the interior of the body.
+
+This project highlights the importance of multivariable calculus in modern technology and shows how mathematics plays a crucial role in fields such as medicine and engineering.
+
+\end{document}
